@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM Simulator · Transformer workbench</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1016;--panel:#131920;--edge:#2b343e;--soft:#94a4b3;--mint:#7ee7bd;--blue:#71b6ff;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e9eff4;font:16px/1.48 Inter,system-ui,sans-serif}header{padding:16px clamp(16px,3vw,50px);border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:12px;background:#11171d}header strong{font-size:21px;letter-spacing:-.8px}.logo{height:37px;width:37px;background:var(--mint);border-radius:10px;display:grid;place-items:center}.logo svg{width:25px}header small{margin-left:auto;color:var(--soft)}nav{display:flex;gap:5px;margin-left:4vw}button,select,input,textarea{font:inherit;color:inherit}button,select,input:not([type=range]),textarea{border:1px solid var(--edge);background:#10151c;border-radius:7px;padding:8px 10px}button{cursor:pointer;font-size:14px;font-weight:550}button:hover{border-color:#709287;color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--mint)}button:disabled{opacity:.4;cursor:default}nav button{border:0;color:var(--soft);background:none;padding:8px 15px}nav button.on,.active{color:var(--mint);background:#20352f;border-color:#3c6857}.primary{background:var(--mint);color:#10261c;border-color:transparent}.primary:hover{color:#10261c;background:#a0f3d3}main{max-width:1800px;margin:auto;padding:23px clamp(14px,2.4vw,42px) 55px}.intro,.line,.tools,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.intro,.line{justify-content:space-between}.intro{margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,2.6vw,40px);letter-spacing:-1.6px;font-weight:620}h2{font-size:18px;letter-spacing:-.45px}h3{font-size:16px}p,.muted,small{color:var(--soft)}p{font-size:14px;margin-top:5px}.mono,code,output,.eyebrow,.chip,.metric b,.cell{font-family:var(--mono)}.eyebrow{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mint);font-weight:650}.chip{font-size:12px;border:1px solid var(--edge);padding:4px 8px;border-radius:5px;color:#bbcad6}.status{color:var(--mint);background:#182922}.grid{display:grid;grid-template-columns:minmax(215px,.79fr) minmax(0,2.12fr) minmax(239px,.97fr);gap:16px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;overflow:hidden;min-width:0}.pad,.cap{padding:18px}.cap{border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:8px}.cap h2{display:flex;align-items:center;gap:9px}.icon{color:var(--mint);font:18px var(--mono)}details{border-bottom:1px solid var(--edge);padding:12px 16px}summary{cursor:pointer;font-size:14px;font-weight:600}label{display:block;font-size:13px;color:#b8c4d0;margin:10px 0 4px}select,input:not([type=range]),textarea{width:100%;font-size:14px}textarea{resize:vertical;line-height:1.55;min-height:75px}input[type=range]{width:100%;accent-color:var(--mint)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.full{width:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:9px;overflow:hidden}.metric{padding:12px;background:var(--panel)}.metric small{display:block;font-size:12px}.metric b{font-size:19px;font-weight:520}.stepbar{display:flex;gap:4px;margin:14px 0}.stepbar button{flex:1;height:5px;min-width:1px;padding:0;border:0;border-radius:2px;background:#313e47}.stepbar .past{background:#416c60}.stepbar .current{background:var(--mint)}.stageTitle{font-size:23px;letter-spacing:-.8px}.token{display:inline-block;color:#bfddff;background:#1d3043;border:1px solid #314a60;padding:3px 7px;border-radius:4px;font:13px var(--mono);white-space:pre-wrap}.tokens{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}.matrix{margin-top:16px}.matrixhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.matrixhead button{padding:0;background:none;border:0;text-align:left}.scroll{overflow:auto;max-height:430px}.cells{display:grid;gap:3px;width:max-content;min-width:100%;align-items:stretch}.cell{font-size:12px;min-width:44px;border:1px solid transparent;border-radius:4px;padding:8px 3px;color:#eef6ff;font-weight:500}.cell:hover,.cell.sel{border-color:#d9fff0;color:white}.axis{text-align:center;align-content:center;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px var(--mono);color:#aebdca;padding:4px}.tools select,.row select{width:auto;max-width:100%}.tools{justify-content:space-between}.formula{background:#101c1b;border:1px solid #2b453d;color:#a9e6ce;padding:13px;border-radius:7px;font:14px/1.65 var(--mono);overflow-wrap:anywhere;margin:10px 0}.precise{font:13px/1.65 var(--mono);color:#bdcad6;overflow-wrap:anywhere;max-height:250px;overflow:auto}.divider{border-top:1px solid var(--edge);margin:16px 0}.barrow{display:grid;grid-template-columns:minmax(42px,1fr) 1.6fr 62px;align-items:center;gap:9px;font:13px var(--mono);margin:10px 0}.barrow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track{background:#25303a;border-radius:3px;height:6px;overflow:hidden}.fill{height:100%;background:var(--mint)}table{width:100%;border-collapse:collapse;font:13px var(--mono)}td,th{text-align:left;border-bottom:1px solid var(--edge);padding:6px}.cut{color:#87939e}.chart{width:100%;height:210px;display:block;background:#0e141a;border:1px solid var(--edge);border-radius:7px;margin-top:10px}.warn{color:#ffc98a;font-size:13px}.note{margin:8px 0;font-size:13px}.page{display:flex;gap:6px;align-items:center;margin-top:6px}.page button{padding:2px 6px}.hide{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 var(--mono);background:#0e151a;border:1px solid var(--edge);padding:14px;border-radius:7px;min-height:55px}.controls{display:flex;gap:6px;flex-wrap:wrap}.right .card{padding:17px}.right .cap{padding:0 0 12px}.section{margin-top:16px}.palette{height:7px;width:80px;background:linear-gradient(90deg,#a44958,#253344,#3687ca);border-radius:4px}.live{display:inline-flex;align-items:center;gap:6px}.live:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mint)}@media(max-width:1120px){.grid{grid-template-columns:220px minmax(0,1fr)}.right{grid-column:2}.left{grid-row:1/3}header small{display:none}}@media(max-width:730px){header{flex-wrap:wrap}nav{margin:0;width:100%}nav button{flex:1}.grid{display:flex;flex-direction:column}.grid>*{width:100%}.left{order:2}.center{order:0}.right{order:1}.intro{gap:5px}.pad,.cap{padding:14px}.cell{padding:7px 3px}.intro .chip{display:none}}
+</style>
+<header><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#142b24" stroke-width="1.8" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><strong>LLM Simulator</strong><nav id="nav"></nav><small class="live">Browser runtime</small></header>
+<main><div class="intro"><div><h1 id="title"></h1><p id="subtitle"></p></div><span class="chip status" id="status"></span></div><div class="grid"><aside class="left card"><div class="cap"><h2><span class="icon">☷</span>Configuration</h2></div><form id="config"><details open><summary>Training dataset</summary><label for="preset">Corpus preset</label><select id="preset"><option>Nursery rhymes</option><option>Short stories</option><option>Code snippets</option><option>Custom text</option></select><label for="dataset">Corpus text</label><textarea id="dataset" rows="4" required></textarea><label for="mode">Tokenizer</label><select id="mode"><option value="word">Word-level</option><option value="char">Character-level</option><option value="bpe">Simple BPE</option></select><label for="capV">Vocabulary cap · blank for auto</label><input id="capV" type="number" min="2" placeholder="Auto"></details><details open><summary>Architecture</summary><div class="cols" id="arch"></div><p id="dk"></p><label for="pos">Position encoding</label><select id="pos"><option>Sinusoidal</option><option>Learned</option></select></details><details><summary>Training &amp; initialization</summary><div id="trainingFields"></div></details><div class="pad"><button class="primary full">Initialize model</button><p id="dirty" role="status"></p></div></form></aside><section class="center stack"><div class="stats" id="stats"></div><div id="workspace" class="stack"></div></section><aside class="right stack"><div class="card"><div class="cap"><h2><span class="icon">ƒ</span>Math inspector</h2></div><div id="inspect"></div></div><div class="card"><div class="line"><h2>Next token</h2><span class="chip">P(x)</span></div><p id="barLabel">Temperature-scaled probabilities</p><div id="bars"></div></div><div class="card"><h3>Matrix colors</h3><div class="line section"><small>Negative</small><span class="palette"></span><small>Positive</small></div><p class="note">Intensity follows magnitude within each matrix. Select a cell to inspect its arithmetic.</p></div></aside></div></main><script>
+'use strict';
+// A matrix owns its values, adjoints and the local rule used by reverse-mode differentiation.
+const range=n=>Array.from({length:n},(_,i)=>i);
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const row=(a,i)=>a.v.subarray(i*a.c,(i+1)*a.c);
+const at=(a,i,j)=>a.v[i*a.c+j];
+function matrix(r,c,fn,why=()=>'',parents=[],back=()=>{}){
+ const v=new Float64Array(r*c);
+ for(let i=0;i<r;i++)for(let j=0;j<c;j++)v[i*c+j]=fn(i,j);
+ return {r,c,v,g:new Float64Array(v.length),why,parents,back};
+}
+function backward(root){
+ const ordered=[],seen=new Set();
+ function visit(a){if(seen.has(a))return;seen.add(a);a.parents.forEach(visit);ordered.push(a);}
+ visit(root);root.g[0]=1;for(const a of ordered.reverse())a.back(a.g);
+}
+// Seeded uniform and Gaussian draws for repeatable parameter initialization and sampling.
+function rng(seed){let s=seed>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};}
+function multiply(a,b){
+ if(a.c!==b.r)throw Error('Incompatible matrix shapes');
+ return matrix(a.r,b.c,(i,j)=>{let s=0;for(let k=0;k<a.c;k++)s+=at(a,i,k)*at(b,k,j);return s},
+ (i,j)=>range(a.c).map(k=>at(a,i,k)+' × '+at(b,k,j)).join(' + '),[a,b],g=>{
+ for(let i=0;i<a.r;i++)for(let k=0;k<a.c;k++)for(let j=0;j<b.c;j++){
+ const u=g[i*b.c+j];a.g[i*a.c+k]+=u*at(b,k,j);b.g[k*b.c+j]+=u*at(a,i,k);}});
+}
+// Index maps implement lookup, transpose and head slicing. Repeated indices accumulate gradients.
+function gather(a,r,c,index,label){return matrix(r,c,(i,j)=>a.v[index(i,j)],(i,j)=>label+' ['+Math.floor(index(i,j)/a.c)+', '+index(i,j)%a.c+'] = '+a.v[index(i,j)],[a],g=>{for(let i=0;i<r;i++)for(let j=0;j<c;j++)a.g[index(i,j)]+=g[i*c+j];});}
+const transpose=a=>gather(a,a.c,a.r,(i,j)=>j*a.c+i,'Original matrix');
+const lookup=(a,ids,label)=>gather(a,ids.length,a.c,(i,j)=>ids[i]*a.c+j,label);
+const slice=(a,start,width)=>gather(a,a.r,width,(i,j)=>i*a.c+start+j,'Projection');
+function concat(heads){const w=heads[0].c,c=w*heads.length,r=heads[0].r;
+ return matrix(r,c,(i,j)=>at(heads[Math.floor(j/w)],i,j%w),(i,j)=>'Head '+(1+Math.floor(j/w))+' ['+i+', '+j%w+'] = '+at(heads[Math.floor(j/w)],i,j%w),heads,g=>{for(let i=0;i<r;i++)for(let j=0;j<c;j++)heads[Math.floor(j/w)].g[i*w+j%w]+=g[i*c+j];});}
+// Residual addition also supports broadcasting one bias row.
+function add(a,b){return matrix(a.r,a.c,(i,j)=>at(a,i,j)+at(b,i%b.r,j),(i,j)=>at(a,i,j)+' + '+at(b,i%b.r,j),[a,b],g=>{for(let n=0;n<g.length;n++){a.g[n]+=g[n];b.g[n%b.v.length]+=g[n];}});}
+function relu(a){return matrix(a.r,a.c,(i,j)=>Math.max(0,at(a,i,j)),(i,j)=>'max(0, '+at(a,i,j)+')',[a],g=>{for(let n=0;n<g.length;n++)if(a.v[n]>0)a.g[n]+=g[n];});}
+function scores(a,dk,mask){let scale=Math.sqrt(dk);return matrix(a.r,a.c,(i,j)=>mask&&j>i?-Infinity:at(a,i,j)/scale,(i,j)=>mask&&j>i?'Future column '+j+' > row '+i+' → −∞':at(a,i,j)+' / √'+dk,[a],g=>{for(let n=0;n<g.length;n++)if(!mask||n%a.c<=Math.floor(n/a.c))a.g[n]+=g[n]/scale;});}
+// Stable row softmax; the Jacobian-vector product avoids building a square Jacobian.
+function softmax(a,temp=1){const maxima=range(a.r).map(i=>row(a,i).reduce((x,y)=>Math.max(x,y),-Infinity));
+ const den=maxima.map((m,i)=>sum(row(a,i).map(x=>Math.exp((x-m)/temp))));
+ const y=matrix(a.r,a.c,(i,j)=>Math.exp((at(a,i,j)-maxima[i])/temp)/den[i],(i,j)=>'exp(('+at(a,i,j)+' − '+maxima[i]+') / '+temp+') / '+den[i],[a],g=>{for(let i=0;i<a.r;i++){let dot=0;for(let j=0;j<a.c;j++)dot+=g[i*a.c+j]*at(y,i,j);for(let j=0;j<a.c;j++){let n=i*a.c+j;a.g[n]+=y.v[n]*(g[n]-dot)/temp;}}});return y;}
+function normalize(a,gamma,beta){const mean=range(a.r).map(i=>sum(row(a,i))/a.c),variance=mean.map((m,i)=>sum(row(a,i).map(x=>(x-m)**2))/a.c);
+ const inv=variance.map(v=>1/Math.sqrt(v+1e-5));
+ const z=matrix(a.r,a.c,(i,j)=>(at(a,i,j)-mean[i])*inv[i],(i,j)=>'('+at(a,i,j)+' − '+mean[i]+') / √('+variance[i]+' + 0.00001)',[a],g=>{
+ for(let i=0;i<a.r;i++){let avg=0,corr=0;for(let j=0;j<a.c;j++){let n=i*a.c+j;avg+=g[n]/a.c;corr+=g[n]*z.v[n]/a.c;}for(let j=0;j<a.c;j++){let n=i*a.c+j;a.g[n]+=inv[i]*(g[n]-avg-z.v[n]*corr);}}});
+ const out=matrix(a.r,a.c,(i,j)=>at(z,i,j)*gamma.v[j]+beta.v[j],(i,j)=>at(z,i,j)+' × '+gamma.v[j]+' + '+beta.v[j],[z,gamma,beta],g=>{for(let n=0;n<g.length;n++){let j=n%a.c;z.g[n]+=g[n]*gamma.v[j];gamma.g[j]+=g[n]*z.v[n];beta.g[j]+=g[n];}});
+ return {mean,variance,z,out};
+}
+// Fused log-sum-exp cross entropy. Gradients are scaled by the actual batch token count.
+function objective(logits,targets,total){let loss=0;const prob=softmax(logits);for(let i=0;i<targets.length;i++){let v=row(logits,i),m=v.reduce((a,b)=>Math.max(a,b));loss+=Math.log(sum(v.map(x=>Math.exp(x-m))))+(m-v[targets[i]]);}
+ return matrix(1,1,()=>loss/total,()=>'', [logits],g=>{for(let i=0;i<targets.length;i++)for(let j=0;j<logits.c;j++)logits.g[i*logits.c+j]+=g[0]*(at(prob,i,j)-(j===targets[i]))/total;});}
+// Fit word, character or adjacent-pair BPE vocabularies. Unknown pieces share a reserved ID.
+function fitTokenizer(text,mode,cap){
+ const words=s=>s.match(/[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]/gu)||[];
+ const merge=(arr,a,b)=>{const out=[];for(let i=0;i<arr.length;i++)if(arr[i]===a&&arr[i+1]===b){out.push(a+b);i++;}else out.push(arr[i]);return out;};
+ let seq=mode==='word'?words(text):Array.from(text), merges=[],symbols=new Set(seq);
+ if(mode==='bpe'){let budget=cap?Math.max(0,cap-1-symbols.size):32;
+ while(budget-->0){let counts=new Map();for(let i=1;i<seq.length;i++){let key=JSON.stringify([seq[i-1],seq[i]]);counts.set(key,(counts.get(key)||0)+1);}
+ let best=null,n=1;for(let [key,v] of counts)if(v>n){best=key;n=v;}if(!best)break;let [a,b]=JSON.parse(best);merges.push({a,b,n});symbols.add(a+b);seq=merge(seq,a,b);}
+ }
+ const counts=new Map();for(const s of seq)counts.set(s,(counts.get(s)||0)+1);
+ const entries=Array.from(mode==='bpe'?symbols:counts.keys()).sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0));
+ const vocab=['⟨unk⟩',...entries.slice(0,cap?cap-1:undefined)],map=new Map(vocab.slice(1).map((s,i)=>[s,i+1]));
+ const pieces=s=>mode==='word'?words(s):merges.reduce((p,{a,b})=>merge(p,a,b),Array.from(s));
+ const encode=s=>pieces(s).map(t=>map.get(t)??0);
+ const decode=ids=>ids.map(i=>vocab[i]).join(mode==='word'?' ':'');
+ return {vocab,map,merges,pieces,encode,decode};
+}
+function createModel(c,size){
+ const random=rng(c.seed),params={},D=c.dim;
+ function weight(name,r,col,constant){const bound=Math.sqrt(6/(r+col));const a=matrix(r,col,()=>constant!==undefined?constant:c.init==='Xavier'?(2*random()-1)*bound:c.init==='Normal'?0.15*Math.sqrt(-2*Math.log(1-random()))*Math.cos(2*Math.PI*random()):(2*random()-1)/Math.sqrt(r));
+ a.why=(i,j)=>name+' ['+i+', '+j+'] · stored model parameter = '+at(a,i,j);params[name]=a;return a;}
+ const E=weight('E',size,D),P=c.pos==='Learned'?weight('P',c.ctx,D):matrix(c.ctx,D,(i,j)=>Math[j%2?'cos':'sin'](i/10000**(2*Math.floor(j/2)/D)),(i,j)=>(j%2?'cos':'sin')+'('+i+' / 10000^('+2*Math.floor(j/2)+' / '+D+'))');
+ const blocks=range(c.layers).map(l=>{const w=(n,r,col,v)=>weight('L'+(l+1)+'.'+n,r,col,v);
+ return {q:w('Wq',D,D),k:w('Wk',D,D),v:w('Wv',D,D),o:w('Wo',D,D),f:w('W1',D,2*D),b:w('b1',1,2*D,0),f2:w('W2',2*D,D),b2:w('b2',1,D,0),g1:w('γ1',1,D,1),t1:w('β1',1,D,0),g2:w('γ2',1,D,1),t2:w('β2',1,D,0)};});
+ const readout=weight('U',D,size);
+ function forward(ids){let emb=lookup(E,ids,'E'),pos=lookup(P,range(ids.length),'P'),input=add(emb,pos),x=input,trace=[];
+ for(let w of blocks){let q=multiply(x,w.q),k=multiply(x,w.k),v=multiply(x,w.v),dk=D/c.heads;
+ let heads=range(c.heads).map(h=>{let Q=slice(q,h*dk,dk),K=slice(k,h*dk,dk),V=slice(v,h*dk,dk),raw=multiply(Q,transpose(K)),scaled=scores(raw,dk,false),mask=scores(raw,dk,true),weights=softmax(mask),mix=multiply(weights,V);return {Q,K,V,raw,scaled,mask,weights,mix};});
+ let joined=concat(heads.map(h=>h.mix)),project=multiply(joined,w.o),res=add(x,project),norm=normalize(res,w.g1,w.t1),hidden=add(multiply(norm.out,w.f),w.b),active=relu(hidden),ff=add(multiply(active,w.f2),w.b2),res2=add(norm.out,ff),norm2=normalize(res2,w.g2,w.t2);
+ trace.push({x,q,k,v,w,heads,joined,project,res,norm,hidden,active,ff,res2,norm2});x=norm2.out;}
+ return {emb,pos,input,trace,logits:multiply(x,readout)};}
+ return {params,E,P,readout,forward};
+}
+function distribution(logits,temp,method,k,p){const last=lookup(logits,[logits.r-1],'Logits'),prob=softmax(last,temp),rank=range(last.c).sort((a,b)=>prob.v[b]-prob.v[a]);let mass=0;
+ const rows=rank.map((id,i)=>{let keep=method==='Greedy'?i===0:method==='Top-k'?i<k:mass<p||p===1;if(keep)mass+=prob.v[id];return {id,prob:prob.v[id],keep};});
+ rows.forEach(x=>x.final=x.keep?x.prob/mass:0);return {last,prob,rows,mass};}
+function choose(dist,u){let s=0,last;for(const x of dist.rows)if(x.keep){last=x.id;s+=x.final;if(u<s)return x.id;}return last;}
+const $=s=>document.getElementById(s),esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),fmt=x=>Number.isFinite(x)?x.toFixed(3):'−∞',pretty=s=>s.replace(/ /g,'␣').replace(/\n/g,'↵').replace(/\t/g,'⇥');
+const presets={'Nursery rhymes':'twinkle twinkle little star\nhow I wonder what you are\nup above the world so high\nlike a diamond in the sky\ntwinkle twinkle little star\nhow I wonder what you are','Short stories':'the fox found a key beneath the old tree . the key opened a door in the hill . inside the hill the fox found a little light . the little light led the fox home .','Code snippets':'def add(a, b):\n    return a + b\n\ndef square(x):\n    return x * x\n\nprint(add(2, 3))\nprint(square(4))'};
+const stages=['Token boundaries','Vocabulary lookup','Embedding lookup','Positional encoding','Linear projections','Split into heads','Masked self-attention','Combine attention heads','Residual & LayerNorm','Feed-forward network','Vocabulary logits','Token probabilities','Sampling filter','Append next token'];
+const lessons=['Split the text using the tokenizer fitted to the corpus.','Look up each piece in the fitted vocabulary. Unknown pieces use ID zero.','Each token ID selects a trainable row from E. Repeated IDs retrieve the same row.','Add a position vector to each embedding so the model can distinguish word order.','Each learned projection transforms the layer input into queries, keys or values.','Divide the feature columns into independent attention heads.','Each row is a query. It distributes attention over the current token and its past.','Mix the value vectors, join the heads, then project back to the model width.','Add the attention output to the input. Normalize features within each token row.','Expand the feature width, apply ReLU, project back, then add the residual and normalize.','The readout projects every contextual token vector onto the vocabulary. The last row predicts the next token.','Temperature changes the spread of the last row’s probability distribution.','Keep the eligible tokens and divide their probabilities by the retained mass.','Append the selected ID and use the newest context window for the next forward pass.'];
+const formulas=['text → pieces','id = vocabulary[piece]','Xᵢ = E[idᵢ]','X = E[ids] + P','Q = XWq · K = XWk · V = XWv','dₖ = d_model / heads','A = softmax(mask(QKᵀ / √dₖ))','Y = concat(AₕVₕ) Wo','Y = γ ⊙ (R − μ) / √(σ² + ε) + β','F = ReLU(YW₁ + b₁)W₂ + b₂','logits = HWᵤ','p = softmax(logits / T)','p′ᵢ = pᵢ / Σ kept p','context ← tail(context + token)'];
+const field=(id,label,v,min,max,step=1)=>'<label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'" required>';
+const select=(id,label,opts)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(x=>'<option>'+x+'</option>').join('')+'</select>';
+$('arch').innerHTML=[['dim','Model width',16,4,64],['heads','Heads',2,1,8],['layers','Layers',1,1,4],['ctx','Context',12,1,128]].map(a=>'<div>'+field(...a)+'</div>').join('');
+$('trainingFields').innerHTML=field('batch','Batch size',2,1,64)+field('lr','Learning rate',0.01,0.000001,1,'any')+field('epochs','Epochs',30,1,10000)+select('opt','Optimizer',['Adam','SGD'])+select('init','Weight initialization',['Xavier','Normal','Seeded uniform'])+field('seed','Random seed',42,0,4294967295);
+let c,tok,model,base,data,windows,step,epoch,cursor,history,epochLoss,lastUpdate,batchInfo,epochSum,epochTokens,job;
+let tab=0,stage=6,layer=0,head=0,promptText='twinkle twinkle little star',ids,trace,dist,temperature=1,method='Top-k',topK=5,topP=.9,maxTokens=12,selection,reg=[],pages={},view='weights',playing=false,training=false,fast=false,generating=false,gen,draw,deltaName='E',mergeCount=0,mergeTimer,heat=true,prevPCA,animation=0,epochChart=false;
+const tabs=['Pipeline','Training','Playground'],titles=['Transformer workbench','Training monitor','Generation playground'],subs=['Trace a token through a decoder-only transformer.','Follow a batch from shifted targets to a weight update.','Compare the initialized model with its current weights, token by token.'];
+const num=id=>+$ (id).value;
+function reset(){
+ if(num('dim')%num('heads')){ $('dirty').textContent='Choose a head count that divides the model width.';return;}
+ const next={dim:num('dim'),heads:num('heads'),layers:num('layers'),ctx:num('ctx'),batch:num('batch'),lr:num('lr'),epochs:num('epochs'),opt:$('opt').value,init:$('init').value,pos:$('pos').value,seed:num('seed')};
+ const t=fitTokenizer($('dataset').value,$('mode').value,num('capV')),d=t.encode($('dataset').value);
+ if(d.length<2){$('dirty').textContent='Use a corpus with at least two encoded tokens.';return;}
+ stop();if($('mode').value==='bpe'){tab=0;stage=0;}c=next;tok=t;data=d;model=createModel(c,t.vocab.length);base=createModel(c,t.vocab.length);windows=[];for(let i=0;i<d.length-1;i+=c.ctx)windows.push(i);
+ step=epoch=cursor=epochSum=epochTokens=layer=head=0;history=[];epochLoss=[];lastUpdate=null;batchInfo=[];job=null;deltaName='E';pages={};mergeCount=0;prevPCA=null;
+ promptText=tok.pieces($('dataset').value).slice(0,Math.min(c.ctx,7)).join($('mode').value==='word'?' ':'');resetGen();$('dirty').textContent='';$('dk').textContent='Head width dₖ = '+c.dim+' / '+c.heads+' = '+c.dim/c.heads;
+ render();if(t.merges.length){mergeTimer=setInterval(()=>{mergeCount++;if(tab===0&&stage===0)render();if(mergeCount>=t.merges.length)clearInterval(mergeTimer);},300);}
+}
+function resetGen(){gen={cur:[],initial:[],random:rng((c.seed^0x946c)>>>0),message:'Ready to generate',snapshot:null,phase:0,n:0};draw=rng((c.seed^0x718b)>>>0)();generating=false;}
+function stop(){training=generating=playing=false;clearInterval(mergeTimer);}
+function inputIds(){return tok.encode(promptText);}
+function refresh(){ids=inputIds().concat(gen.cur).slice(-c.ctx);if(!ids.length){trace=dist=null;return;}trace=model.forward(ids);dist=distribution(trace.logits,temperature,method,topK,topP);}
+const btn=(action,label,cls='',disabled=false)=>'<button type="button" data-act="'+action+'" class="'+cls+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+const opts=(arr,v)=>arr.map((s,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+esc(s)+'</option>').join('');
+const tokenList=ss=>'<div class="tokens">'+ss.map(s=>'<span class="token">'+esc(pretty(s))+'</span>').join('')+'</div>';
+function table(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function metric(label,value){return '<div class="metric"><small>'+label+'</small><b>'+value+'</b></div>';}
+// Show the leading model probabilities and the exact probabilities used for sampling.
+function renderBars() {
+ const filtered = tab === 2 || (tab === 0 && stage >= 12);
+ $('barLabel').textContent = filtered ? method + ' · after renormalization' : 'Temperature-scaled probabilities';
+ if (!dist) { $('bars').textContent = 'Enter a prompt.'; return; }
+ $('bars').innerHTML = dist.rows.slice(0,5).map(x => {
+   const p = filtered ? x.final : x.prob;
+   return '<div class="barrow"><span title="'+esc(tok.vocab[x.id])+'">'+esc(pretty(tok.vocab[x.id]))+'</span><div class="track"><div class="fill" style="width:'+100*p+'%"></div></div><span>'+(100*p).toFixed(2)+'%</span></div>';
+ }).join('');
+}
+function render(){const previous = selection;refresh();reg=[];selection=null;
+ $('title').textContent=titles[tab];$('subtitle').textContent=subs[tab];$('status').textContent=training?'● Training':generating?'● Generating':step?'● Trained model':'● Initialized';
+ $('nav').innerHTML=tabs.map((x,i)=>btn('tab'+i,x,i===tab?'on':'')).join('');
+ $('stats').innerHTML=metric('Trainable parameters',sum(Object.values(model.params).map(a=>a.v.length)).toLocaleString())+metric('Vocabulary',tok.vocab.length+' tokens')+metric('Batch updates',step);
+ $('workspace').innerHTML=tab===0?pipeline():tab===1?trainPage():playPage();
+ renderBars();
+ if(reg.length){let el=previous && reg[previous.m]?.name===previous.name && $('workspace').querySelector('.cell[data-m="'+previous.m+'"][data-i="'+previous.i+'"][data-j="'+previous.j+'"]');el ||= $('workspace').querySelector('.cell');if(el)inspect(+el.dataset.m,+el.dataset.i,+el.dataset.j,el);}else inspector();
+ if(tab===1){plotLoss();plotPCA();}
+}
+function inspector(extra=''){let t=tab===0?stages[stage]:tab===1?'Gradient descent':'Sampling';$('inspect').innerHTML='<p class="eyebrow section">'+esc(t)+'</p><div class="formula">'+esc(tab===0?formulas[stage]:tab===1?(c.opt==='Adam'?'W ← W − η m̂ / (√v̂ + ε)':'W ← W − η ∂L/∂W'):'p′ = filter(softmax(logits / T))')+'</div><p>'+esc(tab===0?lessons[stage]:tab===1?'Gradients measure how each parameter changes the batch loss.':'Both models use the same uniform draw at each generation step.')+'</p>'+extra;}
+function inspect(m,i,j,el){let item=reg[m];if(!item)return;document.querySelector('.cell.sel')?.classList.remove('sel');el?.classList.add('sel');selection={m,i,j,name:item.name};
+ inspector('<div class="divider"></div><span class="eyebrow">Selected cell</span><h3 class="section">'+esc(item.name)+' ['+i+', '+j+']</h3><div class="formula">'+esc(at(item.a,i,j))+'</div><div class="precise">'+esc(item.a.why(i,j))+'</div>');}
+function mat(name,a,labels=[],cols=[]){let m=reg.push({name,a})-1,key=tab+'-'+stage+'-'+name,pg=pages[key]||[0,0],rs=pg[0]*12,cs=pg[1]*12;if(rs>=a.r)rs=0;if(cs>=a.c)cs=0;
+ let rows=range(Math.min(12,a.r-rs)).map(i=>i+rs),cc=range(Math.min(12,a.c-cs)).map(j=>j+cs),max=a.v.reduce((s,x)=>Number.isFinite(x)?Math.max(s,Math.abs(x)):s,0);
+ let html='<div class="matrix"><div class="matrixhead">'+btn('op'+m,esc(name))+'<span class="chip">['+a.r+' × '+a.c+']</span></div><div class="scroll"><div class="cells" style="grid-template-columns:auto repeat('+cc.length+',minmax(44px,1fr))"><span></span>';
+ for(const j of cc)html+='<span class="axis" title="'+esc(cols[j]??j)+'">'+esc(pretty(String(cols[j]??j)))+'</span>';
+ for(const i of rows){html+='<span class="axis" title="'+esc(labels[i]??i)+'">'+esc(pretty(String(labels[i]??i)))+'</span>';for(let j of cc){let x=at(a,i,j),k=Number.isFinite(x)&&max?Math.abs(x)/max:0;let color=x<0?'194,76,95':'69,145,221';html+='<button class="cell" data-m="'+m+'" data-i="'+i+'" data-j="'+j+'" style="background:rgba('+color+','+(.08+.68*k)+')">'+fmt(x)+'</button>';}}
+ html+='</div></div>';if(a.r>12||a.c>12){html+='<div class="page">'+['Rows −','Rows +','Cols −','Cols +'].map((x,i)=>btn('pg'+m+','+i,x,'',i===0?!rs:i===1?rs+12>=a.r:i===2?!cs:cs+12>=a.c)).join('')+'</div>';}return html+'</div>';}
+function promptBox(){return '<label for="prompt">Input prompt</label><textarea id="prompt" rows="2">'+esc(promptText)+'</textarea>'+(!ids.length?'<p class="warn">Enter a token to run a forward pass.</p>':'');}
+function pipeline(){let nav='<div class="card pad"><div class="line"><span class="eyebrow">Forward pass</span><span class="chip">Stage '+(stage+1)+' / '+stages.length+'</span></div><div class="stepbar">'+stages.map((s,i)=>'<button title="'+esc(s)+'" aria-label="'+esc(s)+'" data-act="stage'+i+'" class="'+(i===stage?'current':i<stage?'past':'')+'"></button>').join('')+'</div><div class="tools"><select id="stagePick" aria-label="Pipeline stage">'+opts(stages,stage)+'</select><div class="controls">'+btn('prev','Prev','',!stage)+btn('next','Next','',stage===13)+btn('auto',playing?'Pause':'▷ Auto-play')+'</div></div></div>';
+ let body='';if(trace)body=stageBody();
+ return nav+'<div class="card"><div class="cap"><div><span class="eyebrow">Pipeline explorer</span><h2 class="stageTitle">'+stages[stage]+'</h2></div></div><div class="pad"><p>'+lessons[stage]+'</p>'+((stage>=4&&stage<=9&&trace)?'<div class="row section"><select id="layerPick" aria-label="Layer">'+opts(range(c.layers).map(i=>'Layer '+(i+1)),layer)+'</select>'+((stage>=5&&stage<=7)?'<select id="headPick" aria-label="Attention head">'+opts(range(c.heads).map(i=>'Head '+(i+1)),head)+'</select>':'')+'</div>':'')+body+'</div></div><div class="card pad">'+promptBox()+'<p class="note">The forward pass uses the latest '+c.ctx+' tokens.</p></div>';}
+function stageBody(){let b=trace.trace[layer],h=b.heads[head],w=b.w,labels=ids.map(i=>tok.vocab[i]),M=(n,a)=>mat(n,a,labels);
+ switch(stage){
+ case 0:return '<pre>'+esc(promptText)+'</pre>'+tokenList(tok.pieces(promptText))+ (tok.merges.length?'<h3 class="section">BPE merge trace</h3>'+btn('replay','Replay merges')+table(['Left','Right','Pair count','Merged'],tok.merges.slice(0,mergeCount).map(x=>[pretty(x.a),pretty(x.b),x.n,pretty(x.a+x.b)])):'');
+ case 1:return tokenList(labels.map((x,i)=>x+' → '+ids[i]))+table(['ID','Token'],tok.vocab.map((x,i)=>[i,pretty(x)]));
+ case 2:return M('Retrieved embedding rows',trace.emb)+mat('Embedding table E',model.E,tok.vocab);
+ case 3:return M('Embedding + position',trace.input)+M('Token embedding',trace.emb)+M('Position vectors',trace.pos)+mat('Position table P',model.P);
+ case 4:return ['q','k','v'].map(k=>M(k.toUpperCase()+' = XW'+k,b[k])+mat('W'+k,w[k])).join('')+M('Layer input X',b.x);
+ case 5:return ['Q','K','V'].map(k=>M(k+' · head '+(head+1),h[k])).join('');
+ case 6:return '<div class="tools section"><div class="controls">'+['weights','mask','scaled'].map((k,i)=>btn('view'+k,['Weights','Causal mask','Scores'][i],view===k?'active':'')).join('')+'</div></div>'+mat(view==='weights'?'Attention weights':view==='mask'?'Masked scores':'Scaled dot products',h[view],labels,labels)+'<p class="note">Rows query · columns attend to context tokens</p>';
+ case 7:return mat('Attention weights A',h.weights,labels,labels)+M('Head values V',h.V)+M('Weighted values A × V',h.mix)+M('Concatenated heads',b.joined)+mat('Output projection Wo',w.o)+M('Projected output',b.project);
+ case 8:return M('Residual sum',b.res)+table(['Token','Mean','Variance'],labels.map((t,i)=>[pretty(t),b.norm.mean[i],b.norm.variance[i]]))+M('Standardized features',b.norm.z)+M('LayerNorm output',b.norm.out);
+ case 9:return M('First linear + bias',b.hidden)+mat('W1',w.f)+mat('b1',w.b)+M('ReLU activation',b.active)+mat('W2',w.f2)+mat('b2',w.b2)+M('Second linear + bias',b.ff)+M('Residual sum',b.res2)+M('Block output · LayerNorm',b.norm2.out);
+ case 10:return mat('Logits',trace.logits,labels,tok.vocab)+mat('Vocabulary readout',model.readout,[],tok.vocab);
+ case 11:{let z=dist.last,scaled=matrix(1,z.c,(i,j)=>z.v[j]/temperature,(i,j)=>z.v[j]+' / '+temperature);return sliders(false)+mat('Temperature-scaled logits',scaled,[],tok.vocab)+mat('Softmax probabilities',dist.prob,[],tok.vocab)+probabilityChart();}
+ case 12:return sliders(true)+filterTable();
+ case 13:{let id=choose(dist,draw);return tokenList(labels)+'<div class="formula">u = '+draw+'<br>Selected token = '+esc(pretty(tok.vocab[id]))+' · ID '+id+'</div>'+btn('append','Append token','primary')+tokenList(gen.cur.map(i=>tok.vocab[i]));}
+ }}
+function sliders(all){const slider=(id,n,v,min,max,inc)=>'<label for="'+id+'">'+n+' <output>'+v+'</output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+inc+'" value="'+v+'">';
+ return slider('temperature','Temperature',temperature,.05,3,.05)+(all?'<label for="sampler">Sampling method</label><select id="sampler">'+['Greedy','Top-k','Top-p'].map(s=>'<option '+(method===s?'selected':'')+'>'+s+'</option>').join('')+'</select><div class="cols"><div>'+slider('topK','Top-k',Math.min(topK,tok.vocab.length),1,tok.vocab.length,1)+'</div><div>'+slider('topP','Top-p',topP,.01,1,.01)+'</div></div>':'');}
+function probabilityChart(){
+ return '<div class="liveTable section"><h3>Vocabulary distribution</h3><div class="scroll">'+dist.rows.map(x=>'<div class="barrow"><span>'+esc(pretty(tok.vocab[x.id]))+'</span><div class="track"><div class="fill" style="width:'+100*x.prob+'%"></div></div><span>'+(100*x.prob).toFixed(2)+'%</span></div>').join('')+'</div></div>';
+}
+function filterTable(){return '<div class="liveTable">'+table(['Token','Probability','Filter','Renormalized'],dist.rows.map(x=>[pretty(tok.vocab[x.id]),x.prob.toPrecision(6),x.keep?'Keep':'Cut',x.final.toPrecision(6)]))+'</div>';}
+// Form successive non-overlapping context windows, including the short final window.
+// Process a sequence per animation frame; publish an update only when its entire batch is ready.
+function beginBatch(){
+ const offsets=windows.slice(cursor,cursor+c.batch);
+ const pairs=offsets.map(i=>({input:data.slice(i,Math.min(data.length-1,i+c.ctx)),target:data.slice(i+1,i+c.ctx+1)}));
+ for(const a of Object.values(model.params))a.g.fill(0);
+ job={pairs,index:0,total:sum(pairs.map(p=>p.input.length)),loss:0};
+}
+function batchUnit(){
+ if(epoch>=c.epochs)return false;if(!job)beginBatch();
+ const {input,target}=job.pairs[job.index++],obj=objective(model.forward(input).logits,target,job.total);
+ backward(obj);job.loss+=obj.v[0];if(job.index<job.pairs.length)return false;
+ let updates={};for(const [key,a] of Object.entries(model.params)){
+ const old=a.v.slice(),grad=a.g.slice();if(!a.m){a.m=new Float64Array(old.length);a.s=new Float64Array(old.length);}
+ for(let n=0;n<old.length;n++){let direction=grad[n];if(c.opt==='Adam'){a.m[n]=.9*a.m[n]+.1*direction;a.s[n]=.999*a.s[n]+.001*direction**2;direction=(a.m[n]/(1-.9**(step+1)))/(Math.sqrt(a.s[n]/(1-.999**(step+1)))+1e-8);}a.v[n]-=c.lr*direction;}
+ updates[key]={old,grad,next:a.v.slice()};}
+ step++;batchInfo=job.pairs;history.push(job.loss);epochSum+=job.loss*job.total;epochTokens+=job.total;cursor+=job.pairs.length;
+ if(cursor===windows.length){epochLoss.push(epochSum/epochTokens);epoch++;cursor=epochSum=epochTokens=0;}
+ job=null;lastUpdate=updates;return true;
+}
+let trainTicket=0;
+function runTrain(single=false){training=true;generating=playing=false;let ticket=++trainTicket;render();
+ function tick(){if(!training||ticket!==trainTicket)return;const start=performance.now();let committed=false;
+ do{committed=batchUnit()||committed;if(epoch>=c.epochs||(single&&committed)){training=false;break;}}while(fast&&performance.now()-start<14);
+ if(committed||!training)render();if(training)requestAnimationFrame(tick);}
+ requestAnimationFrame(tick);}
+function referenceUpdate(name){let a=model.params[name],u=lastUpdate[name],M=(values,why)=>matrix(a.r,a.c,(i,j)=>values[i*a.c+j],why);
+ const g=M(u.grad,(i,j)=>'∂(mean batch cross-entropy) / ∂'+name+'['+i+','+j+'] = '+u.grad[i*a.c+j]+' · reverse-mode accumulation across '+sum(batchInfo.map(p=>p.input.length))+' target tokens');
+ const after=M(u.next,(i,j)=>{let n=i*a.c+j;return c.opt==='SGD'?u.old[n]+' − '+c.lr+' × '+u.grad[n]:u.old[n]+' − '+c.lr+' × ('+a.m[n]+' / (1 − 0.9^'+step+')) / (√('+a.s[n]+' / (1 − 0.999^'+step+')) + 1e−8)';});return mat('Gradient ∂L/∂W',g)+mat('Weight after update',after);}
+function trainPage(){let pairs=batchInfo.length?batchInfo:windows.slice(0,c.batch).map(i=>({input:data.slice(i,Math.min(data.length-1,i+c.ctx)),target:data.slice(i+1,i+c.ctx+1)}));return '<div class="card pad"><div class="line"><h2>Training session</h2><span class="chip">'+c.opt+' · η '+c.lr+'</span></div><p>Epoch '+epoch+' / '+c.epochs+' · '+(history.length?'Last batch loss '+fmt(history.at(-1)):'Ready for the first batch')+'</p><div class="controls section">'+btn('train',training?'Pause training':'Train model','primary',epoch>=c.epochs)+btn('one','Step one batch','',training||epoch>=c.epochs)+btn('fast','Fast mode '+(fast?'on':'off'),fast?'active':'')+'</div></div><div class="card pad"><div class="line"><h2>Cross-entropy loss</h2><div>'+btn('steps','Batch',!epochChart?'active':'')+btn('epochs','Epoch',epochChart?'active':'')+'</div></div><canvas id="loss" class="chart" aria-label="Cross entropy loss chart"></canvas><p>Mean negative log probability of the correct next token.</p></div><div class="card pad"><h2>'+(!batchInfo.length?'First':'Latest')+' batch</h2>'+table(['Input sequence','Shifted target'],pairs.map(p=>[tok.decode(p.input),tok.decode(p.target)]))+'</div><div class="card pad"><h2>Parameter update</h2><label for="param">Weight matrix</label><select id="param">'+Object.keys(model.params).map(n=>'<option '+(n===deltaName?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'+(lastUpdate?referenceUpdate(deltaName):'<p>Step one batch to inspect gradients and updated weights.</p>')+'</div><div class="card pad"><h2>Embedding space</h2><canvas id="pca" class="chart" aria-label="Token embeddings projected onto two principal components"></canvas><p>Centered embedding rows projected onto PC1 and PC2 using power iteration.</p></div><div class="card pad"><h2>Attention during training</h2>'+headControls()+(trace?mat('Attention weights',trace.trace[layer].heads[head].weights,ids.map(i=>tok.vocab[i]),ids.map(i=>tok.vocab[i])):'Enter a prompt in Pipeline.')+'</div>';}
+function headControls(){return '<div class="row section"><select aria-label="Layer" id="layerPick">'+opts(range(c.layers).map(i=>'Layer '+(i+1)),layer)+'</select><select id="headPick" aria-label="Attention head">'+opts(range(c.heads).map(i=>'Head '+(i+1)),head)+'</select></div>';}
+function canvas(id){const el=$(id),w=el.clientWidth||500,h=el.clientHeight||210,ratio=window.devicePixelRatio||1;el.width=w*ratio;el.height=h*ratio;const g=el.getContext('2d');g.scale(ratio,ratio);g.font='12px monospace';return {g,w,h};}
+function plotLoss(){const {g,w,h}=canvas('loss'),vals=epochChart?epochLoss:history;
+ g.fillStyle='#90a1b2';if(!vals.length){g.fillText(epochChart?'Complete an epoch to plot its mean loss.':'Train one batch to plot the first loss.',15,h/2);return;}
+ let hi=vals.reduce((a,b)=>Math.max(a,b)),lo=vals.reduce((a,b)=>Math.min(a,b));if(hi===lo){hi+=.1;lo=Math.max(0,lo-.1);}
+ for(let i=0;i<4;i++){let y=18+(h-52)*i/3;g.fillText(fmt(hi-(hi-lo)*i/3),4,y+3);g.strokeStyle='#26303a';g.beginPath();g.moveTo(52,y);g.lineTo(w-12,y);g.stroke();}
+ const pos=i=>[52+(w-68)*i/Math.max(vals.length-1,1),18+(hi-vals[i])/(hi-lo)*(h-52)];
+ g.strokeStyle='#7ee7bd';g.lineWidth=2;g.beginPath();vals.forEach((v,i)=>i?g.lineTo(...pos(i)):g.moveTo(...pos(i)));g.stroke();g.fillStyle='#7ee7bd';g.beginPath();g.arc(...pos(vals.length-1),3,0,2*Math.PI);g.fill();g.fillText((epochChart?'epoch ':'batch ')+vals.length,Math.max(50,w-100),h-9);}
+function pca(a){const means=range(a.c).map(j=>sum(range(a.r).map(i=>at(a,i,j)))/a.r),rows=range(a.r).map(i=>row(a,i).map((x,j)=>x-means[j]));
+ const dot=(x,y)=>sum(x.map((v,j)=>v*y[j])),unit=x=>{let n=Math.sqrt(dot(x,x));return x.map(v=>n?v/n:0);};
+ function component(prev){let v=unit(range(a.c).map(j=>Math.sin(j+1.23)));for(let n=0;n<40;n++){let next=new Float64Array(a.c);for(const x of rows){const t=dot(x,v);for(let j=0;j<a.c;j++)next[j]+=t*x[j];}if(prev){let t=dot(next,prev);next=next.map((x,j)=>x-t*prev[j]);}v=unit(next);}return v;}
+ const p=component(null),q=component(p);return rows.map(x=>[dot(x,p),dot(x,q)]);}
+function plotPCA(){const {g,w,h}=canvas('pca'),coords=pca(model.E),start=performance.now(),id=++animation,old=prevPCA||coords;prevPCA=coords;
+ const extent=coords.reduce((m,p)=>Math.max(m,Math.abs(p[0]),Math.abs(p[1])),1e-9);
+ function frame(now){if(id!==animation||tab!==1)return;const t=Math.min(1,(now-start)/180);g.clearRect(0,0,w,h);g.strokeStyle='#293742';g.beginPath();g.moveTo(w/2,8);g.lineTo(w/2,h-8);g.moveTo(8,h/2);g.lineTo(w-8,h/2);g.stroke();
+ coords.forEach((p,i)=>{let x=w/2+(old[i][0]*(1-t)+p[0]*t)/extent*(w/2-48),y=h/2-(old[i][1]*(1-t)+p[1]*t)/extent*(h/2-15);g.fillStyle='#7ee7bd';g.beginPath();g.arc(x,y,3,0,Math.PI*2);g.fill();if(i<18){g.fillStyle='#becdd4';g.fillText(pretty(tok.vocab[i]),x+4,y-3);}});if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
+function playPage(){return '<div class="card pad"><div class="line"><h2>Generation controls</h2><span class="chip">Autoregressive</span></div>'+promptBox()+sliders(true)+'<label for="limit">Max new tokens <output>'+maxTokens+'</output></label><input type="range" id="limit" min="1" max="64" value="'+maxTokens+'"><div class="controls section">'+btn('generate',generating?'Pause':'Generate','primary',!ids.length||gen.n>=maxTokens)+btn('token','Step one token','',generating||!ids.length||gen.n>=maxTokens)+btn('restart','Restart comparison')+'</div></div><div class="card pad"><div class="line"><h2>Generation trace</h2><span class="chip">'+gen.n+' / '+maxTokens+'</span></div><p aria-live="polite">'+esc(gen.message)+'</p><h3 class="section">Before training</h3><pre>'+esc(tok.decode(inputIds().concat(gen.initial)))+'</pre><h3>Current model</h3><pre>'+esc(tok.decode(inputIds().concat(gen.cur)))+'</pre></div>'+(dist?'<div class="card pad"><h2>Sampling distribution</h2>'+filterTable()+'</div>':'');}
+let genTicket=0;
+function runGeneration(single){if(generating){generating=false;genTicket++;render();return;}
+ if(!gen.snapshot){gen.snapshot=createModel(c,tok.vocab.length);for(const n in model.params)gen.snapshot.params[n].v.set(model.params[n].v);}
+ generating=true;training=playing=false;let ticket=++genTicket;
+ function think(){if(!generating||ticket!==genTicket)return;if(gen.n>=maxTokens){generating=false;render();return;}gen.message='Computing attention and next-token probabilities…';render();
+ setTimeout(()=>{if(!generating||ticket!==genTicket)return;if(gen.n>=maxTokens){generating=false;render();return;}const u=gen.random();
+ const pick=(m,tail)=>choose(distribution(m.forward(inputIds().concat(tail).slice(-c.ctx)).logits,temperature,method,topK,topP),u);
+ const before=pick(base,gen.initial),after=pick(gen.snapshot,gen.cur);gen.initial.push(before);gen.cur.push(after);gen.n++;gen.message='Draw '+u.toFixed(6)+' selected '+pretty(tok.vocab[after])+' (ID '+after+').';if(single||gen.n>=maxTokens)generating=false;render();if(generating)setTimeout(think,360);},280);}
+ think();}
+// Keep the active input attached while its neighboring computed views change.
+let autoTicket=0;
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.classList.contains('cell')){inspect(+el.dataset.m,+el.dataset.i,+el.dataset.j,el);return;}let a=el.dataset.act;if(!a)return;
+ if(a.startsWith('tab')){if(+a.slice(3)===2&&gen.cur.length!==gen.initial.length)resetGen();tab=+a.slice(3);playing=generating=false;genTicket++;if(tab===2)training=false;}
+ else if(a.startsWith('stage')){stage=+a.slice(5);playing=false;}
+ else if(a==='next'||a==='prev'){stage+=a==='next'?1:-1;playing=false;}
+ else if(a==='auto'){playing=!playing;let ticket=++autoTicket;if(playing){if(stage===13)stage=0;const tick=()=>{if(!playing||ticket!==autoTicket)return;stage++;if(stage>=13)playing=false;render();if(playing)setTimeout(tick,1400);};setTimeout(tick,1400);}}
+ else if(a.startsWith('view'))view=a.slice(4);
+ else if(a.startsWith('op')){const m=+a.slice(2),cell=$('workspace').querySelector('[data-m="'+m+'"]');inspect(m,+cell.dataset.i,+cell.dataset.j,cell);return;}
+ else if(a.startsWith('pg')){const [m,dir]=a.slice(2).split(',').map(Number),key=tab+'-'+stage+'-'+reg[m].name;const p=pages[key]||[0,0];p[Math.floor(dir/2)]+=dir%2?1:-1;pages[key]=p;}
+ else if(a==='train'||a==='one'){if(training){training=false;trainTicket++;}else{resetGen();runTrain(a==='one');return;}}
+ else if(a==='fast')fast=!fast;
+ else if(a==='epochs'||a==='steps')epochChart=a==='epochs';
+ else if(a==='generate'||a==='token'){runGeneration(a==='token');return;}
+ else if(a==='restart'){genTicket++;resetGen();}
+ else if(a==='append'){const chosen=choose(dist,draw);gen.cur.push(chosen);draw=gen.random();gen.snapshot=null;}
+ else if(a==='replay'){clearInterval(mergeTimer);mergeCount=0;mergeTimer=setInterval(()=>{mergeCount++;if(stage===0&&tab===0)render();if(mergeCount>=tok.merges.length)clearInterval(mergeTimer);},300);}
+ render();});
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.cell');if(el){const a=reg[+el.dataset.m]?.a;if(a){const i=+el.dataset.i,j=+el.dataset.j;el.title=at(a,i,j)+' = '+a.why(i,j);}}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='stagePick'){stage=+el.value;playing=false;}else if(el.id==='layerPick')layer=+el.value;else if(el.id==='headPick')head=+el.value;else if(el.id==='param')deltaName=el.value;else if(el.id==='sampler')method=el.value;else return;render();});
+document.addEventListener('input',e=>{let el=e.target;if(el.closest('#config')){if(el.id==='preset'&&presets[el.value])$('dataset').value=presets[el.value];if(el.id==='dataset')$('preset').value='Custom text';$('dirty').textContent='Initialize to apply changes and reset weights.';$('dk').textContent=num('dim')%num('heads')?'Heads must divide model width.':'Head width dₖ = '+num('dim')/num('heads');return;}
+ if(el.id==='prompt'){promptText=el.value;resetGen();genTicket++;}
+ else if(el.id==='temperature')temperature=+el.value;else if(el.id==='topK')topK=+el.value;else if(el.id==='topP')topP=+el.value;else if(el.id==='limit')maxTokens=+el.value;else return;
+ liveUpdate(el);});
+function liveUpdate(el){
+ // Preserve the slider or textarea node and its pointer capture/focus across recalculation.
+ refresh();const wrapper=$('workspace'),cards=Array.from(wrapper.children),active=el.closest('.card'),index=cards.indexOf(active);reg=[];
+ let tmp=document.createElement('div');tmp.innerHTML=tab===0?pipeline():playPage();
+ [...tmp.children].forEach((card,i)=>{if(i!==index){if(cards[i])cards[i].replaceWith(card);else wrapper.append(card);return;}
+ let newOutputs=card.querySelectorAll('output');active.querySelectorAll('output').forEach((x,k)=>x.textContent=newOutputs[k]?.textContent||'');
+ for(const b of card.querySelectorAll('button[data-act]')){const old=active.querySelector('[data-act="'+b.dataset.act+'"]');if(old){old.disabled=b.disabled;old.textContent=b.textContent;}}
+ active.querySelectorAll('.matrix,.liveTable,.warn').forEach(x=>x.remove());card.querySelectorAll('.matrix,.liveTable,.warn').forEach(x=>active.append(x));
+ });
+ if(!dist&&tab===2)cards.slice(2).forEach(x=>x.remove());$('status').textContent=generating?'● Generating':step?'● Trained model':'● Initialized';
+ renderBars();
+ const cell=wrapper.querySelector('.cell');if(cell)inspect(+cell.dataset.m,+cell.dataset.i,+cell.dataset.j,cell);else inspector();}
+$('config').onsubmit=e=>{e.preventDefault();reset();};
+const tips={mode:'A tokenizer converts text into pieces that the model can represent with integer IDs.',dim:'Each token is represented by a vector with this many learned features.',heads:'Each head compares a separate slice of query and key features.',layers:'Each layer has its own attention and feed-forward parameters.',ctx:'Maximum number of previous tokens visible in a forward pass.',batch:'Number of training windows contributing to one parameter update.',lr:'Controls the size of each optimizer update.',epochs:'One epoch visits every training target once.',opt:'SGD follows the current gradient. Adam uses running averages of gradients and squared gradients.',init:'All three distributions use the supplied seed.',pos:'Sinusoidal positions are fixed. Learned positions are updated by backpropagation.',seed:'The same seed, settings, data and sampling actions reproduce the run.',capV:'Includes the unknown token. Pieces outside the retained vocabulary map to that token.'};
+for(const [id,t] of Object.entries(tips)){ $(id).title=t;document.querySelector('label[for="'+id+'"]').title=t;}
+$('dataset').value=presets['Nursery rhymes'];reset();
+</script></html>
